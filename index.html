@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}EthAum.ai - Launch Board{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="display-4">🚀 EthAum AI Launch Board</h1>
+        <p class="lead">Discover and upvote the best SaaS startups</p>
+        <a href="/launch" class="btn btn-primary btn-lg">Launch Your Startup</a>
+    </div>
+</div>
+
+<div class="row">
+    {% for startup in startups %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ startup.name }}</h5>
+                <p class="card-text text-muted">{{ startup.tagline }}</p>
+                
+                <div class="mb-2">
+                    <span class="badge bg-info">{{ startup.industry }}</span>
+                    <span class="badge bg-secondary">{{ startup.quadrant }}</span>
+                </div>
+                
+                <p class="mb-1"><strong>ARR:</strong> {{ startup.arr_range }}</p>
+                <p class="mb-1"><strong>Credibility:</strong> {{ startup.credibility_score|round(1) }}/100</p>
+                <p class="mb-3"><strong>Rating:</strong> ⭐ {{ startup.get_average_rating() }}/5</p>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="/upvote/{{ startup.id }}" class="btn btn-outline-success btn-sm">
+                        ⬆ Upvote ({{ startup.upvotes }})
+                    </a>
+                    <a href="/startup/{{ startup.id }}" class="btn btn-outline-primary btn-sm">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not startups %}
+<div class="alert alert-info">
+    No startups yet. Be the first to <a href="/launch">launch</a>!
+</div>
+{% endif %}
+
+{% endblock %}

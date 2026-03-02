@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Enterprise Registration - EthAum.ai{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">🏢 Enterprise Registration</h1>
+        <p class="lead">Find the perfect startup solutions for your business needs</p>
+        
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST">
+                    
+                    <div class="mb-3">
+                        <label for="company_name" class="form-label">Company Name *</label>
+                        <input type="text" class="form-control" id="company_name" 
+                               name="company_name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="industry" class="form-label">Industry</label>
+                        <input type="text" class="form-control" id="industry" name="industry"
+                               placeholder="e.g., Finance, Healthcare, Retail">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="budget" class="form-label">Budget Range</label>
+                        <select class="form-select" id="budget" name="budget">
+                            <option value="">Select budget range</option>
+                            <option value="$10K-$50K">$10K-$50K</option>
+                            <option value="$50K-$100K">$50K-$100K</option>
+                            <option value="$100K-$500K">$100K-$500K</option>
+                            <option value="$500K-$1M">$500K-$1M</option>
+                            <option value="$1M+">$1M+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="integration_needs" class="form-label">Integration Needs *</label>
+                        <textarea class="form-control" id="integration_needs" name="integration_needs" 
+                                  rows="3" required
+                                  placeholder="What specific solutions or integrations are you looking for? (e.g., API integration, cloud storage, payment processing)"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Company Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"
+                                  placeholder="Tell us about your company and what you're trying to achieve"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Find Matches with AI 🤖
+                    </button>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

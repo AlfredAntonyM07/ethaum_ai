@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Launch Your Startup{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">🚀 Launch Your Startup</h1>
+        
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST">
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Startup Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="tagline" class="form-label">Tagline</label>
+                        <input type="text" class="form-control" id="tagline" name="tagline" 
+                               placeholder="One-line description of your startup">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"
+                                  placeholder="Tell us about your startup, what problem you solve, and your unique value proposition"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="arr_range" class="form-label">ARR Range</label>
+                        <select class="form-select" id="arr_range" name="arr_range">
+                            <option value="">Select ARR Range</option>
+                            <option value="$0-$10K">$0-$10K</option>
+                            <option value="$10K-$100K">$10K-$100K</option>
+                            <option value="$100K-$1M">$100K-$1M</option>
+                            <option value="$1M-$10M">$1M-$10M</option>
+                            <option value="$10M+">$10M+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="industry" class="form-label">Industry</label>
+                        <input type="text" class="form-control" id="industry" name="industry"
+                               placeholder="e.g., FinTech, HealthTech, EdTech">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Launch 🚀</button>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

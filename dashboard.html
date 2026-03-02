@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Quadrant Dashboard - EthAum.ai{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">📊 Startup Quadrant Dashboard</h1>
+
+<p class="lead mb-4">Startups categorized by credibility and market traction</p>
+
+<div class="row">
+    
+    <!-- Leaders Quadrant -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100 border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🏆 Leaders</h4>
+                <small>High Credibility + High Traction</small>
+            </div>
+            <div class="card-body">
+                {% if leaders %}
+                    {% for startup in leaders %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6><a href="/startup/{{ startup.id }}">{{ startup.name }}</a></h6>
+                        <p class="small text-muted mb-1">{{ startup.tagline }}</p>
+                        <div>
+                            <span class="badge bg-light text-dark">Score: {{ startup.credibility_score|round(1) }}</span>
+                            <span class="badge bg-light text-dark">Upvotes: {{ startup.upvotes }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No leaders yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Challengers Quadrant -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100 border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">⚡ Challengers</h4>
+                <small>High Traction, Building Credibility</small>
+            </div>
+            <div class="card-body">
+                {% if challengers %}
+                    {% for startup in challengers %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6><a href="/startup/{{ startup.id }}">{{ startup.name }}</a></h6>
+                        <p class="small text-muted mb-1">{{ startup.tagline }}</p>
+                        <div>
+                            <span class="badge bg-light text-dark">Score: {{ startup.credibility_score|round(1) }}</span>
+                            <span class="badge bg-light text-dark">Upvotes: {{ startup.upvotes }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No challengers yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Innovators Quadrant -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100 border-info">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 Innovators</h4>
+                <small>High Credibility, Growing Traction</small>
+            </div>
+            <div class="card-body">
+                {% if innovators %}
+                    {% for startup in innovators %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6><a href="/startup/{{ startup.id }}">{{ startup.name }}</a></h6>
+                        <p class="small text-muted mb-1">{{ startup.tagline }}</p>
+                        <div>
+                            <span class="badge bg-light text-dark">Score: {{ startup.credibility_score|round(1) }}</span>
+                            <span class="badge bg-light text-dark">Upvotes: {{ startup.upvotes }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No innovators yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Niche Players Quadrant -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100 border-secondary">
+            <div class="card-header bg-secondary text-white">
+                <h4 class="mb-0">🌱 Niche Players</h4>
+                <small>Building Credibility & Traction</small>
+            </div>
+            <div class="card-body">
+                {% if niche_players %}
+                    {% for startup in niche_players %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6><a href="/startup/{{ startup.id }}">{{ startup.name }}</a></h6>
+                        <p class="small text-muted mb-1">{{ startup.tagline }}</p>
+                        <div>
+                            <span class="badge bg-light text-dark">Score: {{ startup.credibility_score|round(1) }}</span>
+                            <span class="badge bg-light text-dark">Upvotes: {{ startup.upvotes }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No niche players yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Quadrant Explanation -->
+<div class="card shadow mt-4">
+    <div class="card-body">
+        <h5>Understanding the Quadrants</h5>
+        <ul>
+            <li><strong>Leaders:</strong> Credibility score > 70 AND upvotes > 20</li>
+            <li><strong>Challengers:</strong> Upvotes > 20 but credibility score ≤ 70</li>
+            <li><strong>Innovators:</strong> Credibility score > 70 but upvotes ≤ 20</li>
+            <li><strong>Niche Players:</strong> Building both credibility and traction</li>
+        </ul>
+        <p class="mb-0"><em>Credibility Score = (Upvotes × 5) + (Avg Rating × 10), capped at 100</em></p>
+    </div>
+</div>
+
+{% endblock %}

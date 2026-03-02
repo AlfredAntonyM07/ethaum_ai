@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}AI Matches - {{ enterprise.company_name }}{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>🤖 AI-Powered Startup Matches</h1>
+        <p class="lead">For: <strong>{{ enterprise.company_name }}</strong></p>
+    </div>
+</div>
+
+<!-- Enterprise Info -->
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <h5>Your Requirements</h5>
+        <p><strong>Industry:</strong> {{ enterprise.industry }}</p>
+        <p><strong>Budget:</strong> {{ enterprise.budget }}</p>
+        <p><strong>Integration Needs:</strong> {{ enterprise.integration_needs }}</p>
+    </div>
+</div>
+
+<!-- AI Explanation -->
+<div class="alert alert-info">
+    <h6>How AI Matching Works:</h6>
+    <p class="mb-0">
+        We use <strong>TF-IDF (Term Frequency-Inverse Document Frequency)</strong> to convert your requirements 
+        and startup descriptions into numerical vectors, then calculate <strong>Cosine Similarity</strong> 
+        to find the best matches. Higher similarity scores mean better alignment with your needs.
+    </p>
+</div>
+
+<!-- Matched Startups -->
+<h3 class="mb-3">Top 5 Recommended Startups</h3>
+
+<div class="row">
+    {% if matches %}
+        {% for startup, similarity in matches %}
+        <div class="col-md-12 mb-3">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4>{{ loop.index }}. {{ startup.name }}</h4>
+                            <p class="text-muted">{{ startup.tagline }}</p>
+                            <p>{{ startup.description }}</p>
+                            
+                            <div class="mb-2">
+                                <span class="badge bg-info">{{ startup.industry }}</span>
+                                <span class="badge bg-secondary">{{ startup.quadrant }}</span>
+                                <span class="badge bg-success">ARR: {{ startup.arr_range }}</span>
+                            </div>
+                            
+                            <p class="mb-0">
+                                <strong>Credibility:</strong> {{ startup.credibility_score|round(1) }}/100 | 
+                                <strong>Rating:</strong> ⭐ {{ startup.get_average_rating() }}/5
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <h2 class="text-primary">{{ (similarity * 100)|round(1) }}%</h2>
+                                <p class="text-muted">Match Score</p>
+                            </div>
+                            <a href="/startup/{{ startup.id }}" class="btn btn-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-md-12">
+            <div class="alert alert-warning">
+                No startups found. Please check back later!
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Technical Explanation -->
+<div class="card shadow mt-4">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Understanding the AI Matching Algorithm</h5>
+    </div>
+    <div class="card-body">
+        <h6>1. TF-IDF (Term Frequency-Inverse Document Frequency)</h6>
+        <p>Converts text into numerical vectors by:</p>
+        <ul>
+            <li>Identifying important words in your requirements</li>
+            <li>Reducing weight of common words (like "the", "and")</li>
+            <li>Highlighting unique, meaningful terms</li>
+        </ul>
+        
+        <h6>2. Cosine Similarity</h6>
+        <p>Measures the angle between two vectors:</p>
+        <ul>
+            <li>Score of 1.0 = Perfect match (identical content)</li>
+            <li>Score of 0.5 = Moderate similarity</li>
+            <li>Score of 0.0 = No similarity</li>
+        </ul>
+        
+        <p class="mb-0">
+            <em>This approach is used by major platforms like Netflix, Spotify, and LinkedIn 
+            for content recommendations.</em>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

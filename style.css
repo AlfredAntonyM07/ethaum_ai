@@ -1,0 +1,63 @@
+/* Custom styles for EthAum.ai */
+
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.badge {
+    padding: 0.5em 0.8em;
+    font-size: 0.85rem;
+}
+
+.btn {
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.review-item:last-child {
+    border-bottom: none !important;
+}
+
+/* Quadrant colors */
+.border-success {
+    border-width: 3px !important;
+}
+
+.border-warning {
+    border-width: 3px !important;
+}
+
+.border-info {
+    border-width: 3px !important;
+}
+
+.border-secondary {
+    border-width: 3px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
