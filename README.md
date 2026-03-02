@@ -2,7 +2,7 @@
 
 A complete Flask-based SaaS marketplace with AI-powered matchmaking, review system, and quadrant dashboard.
 
-## 🚀 Features
+##  Features
 
 ### 1. Review System (G2-style)
 - Users can leave reviews with 1-5 star ratings
@@ -34,7 +34,7 @@ Automatically recalculates when:
 - Startup receives upvote
 - New review is submitted
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ethaum-ai/
@@ -55,7 +55,7 @@ ethaum-ai/
 └── requirements.txt       # Python dependencies
 ```
 
-## 🛠️ Installation
+##  Installation
 
 1. Install dependencies:
 ```bash
@@ -69,7 +69,7 @@ python app.py
 
 3. Open browser to: `http://localhost:5000`
 
-## 🔧 What Changed from Original
+##  What Changed from Original
 
 ### Extended (Not Rebuilt):
 - ✅ Kept all existing routes working
@@ -90,7 +90,7 @@ python app.py
 - Old: Basic upvote counting
 - New: `(upvotes × 5) + (avg_rating × 10)` capped at 100
 
-## 🎯 How to Use
+##  How to Use
 
 ### For Startups:
 1. Go to `/launch` to submit your startup
@@ -105,7 +105,7 @@ python app.py
 ### View Dashboard:
 - Visit `/dashboard` to see all startups by quadrant
 
-## 🤖 AI Matching Explained
+##  AI Matching Explained
 
 **TF-IDF (Term Frequency-Inverse Document Frequency)**:
 - Converts text into numerical vectors
@@ -117,7 +117,7 @@ python app.py
 - Range: 0 (different) to 1 (identical)
 - Used by Netflix, Spotify, LinkedIn
 
-## 📊 Database Schema
+##  Database Schema
 
 ### Startup
 - id, name, tagline, description
@@ -136,7 +136,7 @@ python app.py
 - budget, integration_needs
 - description
 
-## 🎨 UI Features
+##  UI Features
 
 - Bootstrap 5 responsive design
 - Card-based layout
@@ -144,7 +144,7 @@ python app.py
 - Sticky review form
 - Mobile-friendly navigation
 
-## 🔗 Routes
+##  Routes
 
 - `/` - Homepage
 - `/launch` - Launch startup
@@ -155,9 +155,10 @@ python app.py
 - `/enterprise/<id>/match` - AI matches
 - `/badge/<id>.js` - Embeddable badge
 
-## 📝 Notes
+##  Notes
 
 - All existing functionality preserved
 - Code is beginner-friendly with comments
 - Database migrations handled automatically
 - No breaking changes to original structure
+
